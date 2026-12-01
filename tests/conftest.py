@@ -85,7 +85,7 @@ def _driver():
     opciones = webdriver.ChromeOptions()
     if os.environ.get("HEADLESS", "1") != "0":
         opciones.add_argument("--headless=new")
-    opciones.add_argument("--window-size=1366,900")
+    opciones.add_argument(f"--window-size={os.environ.get('VENTANA', '1366,900')}")
     opciones.add_argument("--lang=es-PE")
     driver = webdriver.Chrome(options=opciones)  # Selenium Manager resuelve el driver
     yield driver

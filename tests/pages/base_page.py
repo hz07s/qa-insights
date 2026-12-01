@@ -36,8 +36,23 @@ class BasePage:
         return self.wait.until(EC.visibility_of_element_located(locator))
 
     def clic(self, objetivo):
-        """objetivo: un localizador (By, valor) o un WebElement ya encontrado."""
-        self.wait.until(EC.element_to_be_clickable(objetivo)).click()
+        """objetivo: un localizador (By, valor) o un WebElement ya encontrado.
+
+        Primero lleva el elemento al centro de la pantalla con behavior 'instant'.
+        Bootstrap 5 activa scroll-behavior: smooth; si Selenium hace clic mientras
+        la pagina aun se esta desplazando, el clic cae en otro elemento
+        (ElementClickInterceptedException). Paso en el CI de Linux, donde el area
+        visible es mas baja y el boton de registro quedaba fuera de pantalla.
+        """
+        elemento = self.wait.until(
+            EC.presence_of_element_located(objetivo)
+            if isinstance(objetivo, tuple)
+            else lambda _: objetivo
+        )
+        self.driver.execute_script(
+            "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", elemento
+        )
+        self.wait.until(EC.element_to_be_clickable(elemento)).click()
 
     def enviar(self, objetivo):
         """Hace clic en un boton que envia un formulario y espera la pagina nueva.
