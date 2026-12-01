@@ -13,7 +13,7 @@ No basta con encontrar un bug: hay que medirlo y comunicarlo. Este proyecto prue
 | Casos automatizados | **81**: 45 E2E (Selenium), 29 de API/HTTP y 7 unitarios |
 | Técnicas de diseño | particiones de equivalencia, valores límite, transición de estados, error guessing y pruebas de seguridad |
 | Defectos reales encontrados | **3** en el SUT ([reportes](docs/defectos.md)): 1 de severidad alta, 1 de seguridad y 1 de requisitos |
-| Pruebas inestables | 1 detectada en la propia suite, con su causa raíz corregida ([bitácora](docs/inestabilidad.md)) |
+| Pruebas inestables | 2 problemas de la propia suite diagnosticados y corregidos de raíz: una carrera de navegación y un clic que fallaba solo en el CI ([bitácora](docs/inestabilidad.md)) |
 | Duración | ≈ 1 min la suite completa (Chrome headless) |
 | Estabilidad | 3 corridas completas seguidas: 0 fallas, 0 casos inestables |
 

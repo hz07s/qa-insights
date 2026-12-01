@@ -21,3 +21,19 @@ Una prueba inestable falla a veces sin que cambie el código. Es peor que no ten
 **Lo que no se hizo, a propósito:** agregar `time.sleep()` o reintentar la prueba completa (`pytest-rerunfailures`). Las dos cosas esconden el síntoma, hacen la suite más lenta y la causa sigue ahí.
 
 **Cómo se detecta a futuro:** la vista `v_casos_inestables` (en `db/schema.sql`) marca todo caso que cambia de resultado entre ejecuciones consecutivas. Por eso conviene cargar cada corrida del CI.
+
+## F-002: clic interceptado solo en el CI (corregido)
+
+| | |
+|---|---|
+| Síntoma | `ElementClickInterceptedException: element click intercepted: Element is not clickable at point (675, 847)` |
+| Dónde | Los 27 casos de registro, **solo en GitHub Actions** (Ubuntu, Chrome 158). En Windows pasaban todos |
+| Evidencia | La captura automática de la falla (`reports/capturas/`, en los artefactos del CI) mostró que en Linux el área visible es más baja y el botón "Registrarme" quedaba fuera de pantalla |
+
+**Causa:** Bootstrap 5 activa `scroll-behavior: smooth` en `:root`. Selenium desplaza la página hasta el botón y hace clic, pero con el desplazamiento suave la página todavía se está moviendo y el clic cae sobre otro elemento. En Windows el formulario entraba completo en pantalla y no hacía falta desplazar, por eso no se veía.
+
+**Intento de reproducción local:** con ventanas de 760 y 600 px en Windows no se reprodujo. El entorno del CI era la única fuente confiable, y la captura automática fue la que permitió diagnosticarlo sin poder reproducirlo.
+
+**Corrección:** `BasePage.clic()` lleva el elemento al centro con `scrollIntoView({block: 'center', behavior: 'instant'})`, que ignora el desplazamiento suave, y recién entonces espera a que sea clicable. Además, la variable `VENTANA` (por ejemplo `VENTANA=1366,600`) permite probar otros tamaños.
+
+**Lección:** que pase en tu máquina no basta. Hay que correr la suite en el CI desde el primer día y guardar evidencia (capturas, reportes) de cada falla.
