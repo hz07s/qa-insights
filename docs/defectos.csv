@@ -1,0 +1,4 @@
+id,titulo,modulo,severidad,prioridad,tipo,estado,caso,detectado_en
+BUG-001,Un horario cancelado aparece Libre pero no se puede volver a reservar,cancelacion,alta,alta,funcional,abierto,tests/api/test_hallazgos.py::test_horario_cancelado_se_puede_volver_a_reservar,2026-11-30
+BUG-002,El bloqueo por IP se evade cambiando la cabecera X-Forwarded-For,auth,media,alta,seguridad,abierto,tests/api/test_hallazgos.py::test_bloqueo_por_ip_no_se_evade_con_x_forwarded_for,2026-11-30
+BUG-003,El registro rechaza nombres con tildes (José; María),registro,media,media,usabilidad,abierto,tests/api/test_hallazgos.py::test_registro_acepta_nombres_con_tildes,2026-11-30

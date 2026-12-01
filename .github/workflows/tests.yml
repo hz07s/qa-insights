@@ -1,0 +1,44 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Lint
+        run: uv run ruff check .
+
+      # Chrome ya viene instalado en ubuntu-latest; Selenium Manager descarga el driver.
+      - name: Pruebas (unitarias, API y E2E con Chrome headless)
+        run: uv run pytest -p no:cacheprovider --junitxml=reports/junit.xml --html=reports/reporte.html --self-contained-html
+
+      - name: Metricas de calidad
+        if: always()
+        run: |
+          uv run qa-insights cargar reports/junit.xml --origen ci --commit "${GITHUB_SHA::7}" --rama "${GITHUB_REF_NAME}"
+          uv run qa-insights exportar
+          {
+            echo '## Metricas de calidad'
+            echo '```'
+            uv run qa-insights resumen
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar reportes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes-${{ github.run_number }}
+          path: |
+            reports/
+            data/export/

@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Resultados generados (se reconstruyen corriendo las pruebas)
+reports/
+data/qa.db
+data/export/
+
+# Power BI: se versiona el .pbix pero no sus respaldos
+*.pbix.bak
+
+.env
+.env.*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,52 @@
+[project]
+name = "qa-insights"
+version = "0.1.0"
+description = "End-to-end quality pipeline: Selenium + pytest tests, results in SQL, quality metrics for Power BI."
+readme = "README.md"
+authors = [
+    { name = "Hernan Andy Choquehuanca Zapana", email = "139631689+hz07s@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "flask>=3.1.3",
+    "flask-sqlalchemy>=3.1.1",
+    "flask-wtf>=1.3.0",
+    "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
+    "selenium>=4.54.0",
+    "werkzeug>=3.1.9",
+    "wtforms>=3.3.2",
+]
+
+[project.scripts]
+qa-insights = "qa_insights:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-html>=4.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["sut", ".venv"]
+pythonpath = ["tests", "sut/mediresist"]
+addopts = "--import-mode=importlib -ra --strict-markers"
+# xunit1 permite guardar propiedades (modulo, tecnica, tipo) en el JUnit XML.
+junit_family = "xunit1"
+markers = [
+    "modulo(nombre): modulo funcional del SUT (auth, registro, reservas, cancelacion, disponibilidad, metricas)",
+    "tecnica(nombre): tecnica de diseno del caso (particiones, valores_limite, transicion_estados, tabla_decision, error_guessing, seguridad, flujo)",
+]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["sut"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

@@ -1,0 +1,3 @@
+[submodule "sut/mediresist"]
+	path = sut/mediresist
+	url = https://github.com/hz07s/LAB_10_PlataformaDeReservasDeCitasMedicas-ConTest
